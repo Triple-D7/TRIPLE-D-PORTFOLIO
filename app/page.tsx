@@ -4,11 +4,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { PortfolioFooter, PortfolioSections } from './portfolio-sections';
 import { navigateToContact } from './project-contact-stage';
+import { useTheme } from './theme-provider';
 
 const navItems = [
   { label: 'ABOUT', href: '#about' },
@@ -27,6 +28,7 @@ const technologies = [
 ];
 
 export default function Home() {
+  const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isContactDropping, setIsContactDropping] = useState(false);
   const contactDropInProgress = useRef(false);
@@ -45,7 +47,7 @@ export default function Home() {
   return (
     <>
       <main>
-        <div className="hero-surface relative bg-[#050505] text-white">
+        <div className="hero-surface hero-surface-wrap relative text-white">
       <div className="pointer-events-none absolute inset-0 opacity-80">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,rgba(32,40,50,0.14)_50%,transparent_100%)] opacity-40" />
         <div className="absolute inset-0 [background-image:linear-gradient(rgba(32,40,50,0.14)_1px,transparent_1px),linear-gradient(to_right,rgba(32,40,50,0.14)_1px,transparent_1px)] [background-size:110px_110px] opacity-[0.12]" />
@@ -80,6 +82,15 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <button
+              type="button"
+              className="theme-toggle-button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+            </button>
             <button
               type="button"
               className="mobile-nav-toggle"

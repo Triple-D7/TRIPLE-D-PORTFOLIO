@@ -5,6 +5,7 @@ import ProjectContactStage, {
   navigateToContact,
 } from './project-contact-stage';
 import ScrollReveal, { DoubleHeightContent } from './scroll-reveal';
+import { GenerativeArtwork } from './generative-gallery';
 import detail01A from '../DETAIL 01A.png';
 import detail01B from '../DETAIL 01B.png';
 import detail02A from '../DETAIL 02A.png';
@@ -117,12 +118,10 @@ function GallerySequence({
             key={`${item.style}-${index}`}
             style={tileStyle}
           >
-            <div className={`gallery-art ${item.style}`}>
-              <span className="gallery-art-index">
-                {String(startIndex + index + 1).padStart(2, '0')}
-              </span>
-              <span className="gallery-art-label">{item.label}</span>
-            </div>
+            <GenerativeArtwork
+              index={(startIndex + index) % 12}
+              label={item.label}
+            />
           </div>
         );
       })}
